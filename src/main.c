@@ -10,20 +10,35 @@
 
 #define MAX_INPUT_LENGTH 100
 
+int evaluateCommand(const char *cmd);
+
 int main(int argc, char *argv[]) {
-  // Flush after every printf
-  setbuf(stdout, NULL);
+    // Flush after every printf
+    setbuf(stdout, NULL);
 
-  printf("$ ");
+    char cmd[MAX_INPUT_LENGTH];
 
-  char cmd[MAX_INPUT_LENGTH];
-  // Reads the user input
-  fgets(cmd, MAX_INPUT_LENGTH, stdin);
+    while (true) {
+        printf("$ ");
 
-  // Changing the newline char at the end of the string to a null char
-  cmd[strcspn(cmd, ENDLINE_STRING)] = '\0';
+        // Reads the user input
+        fgets(cmd, MAX_INPUT_LENGTH, stdin);
 
-  printf("%s: command not found\n", cmd);
+        // Changing the newline char at the end of the string to a null char
+        cmd[strcspn(cmd, ENDLINE_STRING)] = '\0';
 
-  return 0;
+        evaluateCommand(cmd);
+    }
+    return 0;
 }
+
+/*\
+ * @brief Evaluates the provided command
+ * @param a command
+ * @return error code
+ */
+int evaluateCommand(const char *cmd) {
+    printf("%s: command not found\n", cmd);
+    return 0;
+}
+
