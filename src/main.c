@@ -27,7 +27,9 @@ int main(int argc, char *argv[]) {
         // Changing the newline char at the end of the string to a null char
         cmd[strcspn(cmd, ENDLINE_STRING)] = '\0';
 
-        evaluateCommand(cmd);
+        if (evaluateCommand(cmd)) {
+            break;
+        }
     }
     return 0;
 }
@@ -35,9 +37,12 @@ int main(int argc, char *argv[]) {
 /*\
  * @brief Evaluates the provided command
  * @param a command
- * @return error code
+ * @return whether to terminate the program
  */
 int evaluateCommand(const char *cmd) {
+    if (strcmp(cmd, "exit") == 0) {
+        return 1;
+    }
     printf("%s: command not found\n", cmd);
     return 0;
 }
