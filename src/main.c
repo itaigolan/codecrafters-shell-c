@@ -18,7 +18,7 @@ int main(int argc, char *argv[]) {
   // Changing the newline char at the end of the string to a null char
   cmd[strcspn(cmd, "\n")] = '\0';
 
-  printf("%s : command not found", cmd);
+  printf("%s: command not found", cmd);
 
   return 0;
 }
