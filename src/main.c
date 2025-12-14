@@ -40,10 +40,25 @@ int main(int argc, char *argv[]) {
  * @return whether to terminate the program
  */
 int evaluateCommand(const char *cmd) {
-    if (strcmp(cmd, "exit") == 0) {
+    char* token = strtok(cmd, " ");
+
+    if (token == NULL) {
+        return 0;
+    }
+    else if (strcmp(token, "exit") == 0) {
         return 1;
     }
-    printf("%s: command not found\n", cmd);
+    else if (strcmp(token, "echo") == 0) {
+        token = strtok(NULL, " ");
+        while (token != NULL) {
+            printf("%s ", token);
+            token = strtok(NULL, " ");
+        }
+        printf("\n");
+    }
+    else {
+        printf("%s: command not found\n", cmd);
+    }
     return 0;
 }
 
