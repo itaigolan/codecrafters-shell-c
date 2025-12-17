@@ -35,6 +35,22 @@ int main(int argc, char *argv[]) {
 }
 
 /*\
+ * @brief Prints whether the provided command is a built in shell command
+ * @param a command
+ * @return void
+ */
+void executeTypeCommand(char * cmd) {
+    if (strcmp(cmd, "exit") == 0
+        || strcmp(cmd, "echo") == 0
+        || strcmp(cmd, "type") == 0) {
+        printf("%s is a shell builtin\n", cmd);
+    }
+    else {
+        printf("%s: not found\n", cmd);
+    }
+}
+
+/*\
  * @brief Evaluates the provided command
  * @param a command
  * @return whether to terminate the program
@@ -55,6 +71,10 @@ int evaluateCommand(const char *cmd) {
             token = strtok(NULL, " ");
         }
         printf("\n");
+    }
+    else if (strcmp(token, "type") == 0) {
+        token = strtok(NULL, " ");
+        executeTypeCommand(token);
     }
     else {
         printf("%s: command not found\n", cmd);
