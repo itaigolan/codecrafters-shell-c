@@ -1,3 +1,15 @@
+# CodeCrafters Shell
+
+A partial implementation of the CodeCrafters Shell challenge.
+
+This project contains my implementation work on building a basic shell, following the challenge's incremental requirements.
+
+The implementation is incomplete and does not cover the full challenge.
+
+## Technologies
+
+- C
+
 [![progress-banner](https://backend.codecrafters.io/progress/shell/c5ab026f-3b05-426e-bb54-739ec7e7f6ae)](https://app.codecrafters.io/users/codecrafters-bot?r=2qF)
 
 This is a starting point for C solutions to the
